@@ -4,11 +4,12 @@ MD = mkdir -p
 CXXFLAGS = -g -Wall
 LDFLAGS = -lstdc++
 SRCDIR = ./src
-OBJDIR = ./obj
-TARGET = alg_proj
+OBJDIR = ./build/obj
+TARGET = ./build/weather-processing
 OBJECTS = $(addprefix $(OBJDIR)/, main.o record.o readwrite.o conversion.o\
 	find.o histogram.o)
 
+all: $(TARGET)
 $(TARGET): $(OBJECTS)
 	$(CC) $(LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) -o $@
 
